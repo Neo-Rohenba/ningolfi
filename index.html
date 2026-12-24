@@ -1,0 +1,718 @@
+<title>Ningolfi Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F5F2EC;
+    --ink: #1A1A1A;
+    --ink-muted: #8C8780;
+    --accent: #B8975A;
+    --accent-dim: #F3ECE1;
+    --line: #E7E3DB;
+
+    --font: 'Jost', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+  button { font-family: inherit; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  h1, h2, h3 { font-family: var(--font); font-weight: 600; text-wrap: balance; margin: 0; }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* ---------- Header ---------- */
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+  }
+  .hamburger span { display: block; height: 2px; width: 20px; background: var(--ink); transition: transform 0.25s ease, opacity 0.2s ease; }
+  .hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.is-open span:nth-child(2) { opacity: 0; }
+  .hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  nav.primary { display: flex; gap: 30px; justify-self: start; }
+  nav.primary a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  nav.primary a.is-active, nav.primary a:hover { color: var(--accent); }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    justify-self: center;
+  }
+  .logo-mark { height: 88px; width: auto; flex: none; object-fit: contain; }
+  .logo-mark-lg { height: 100px; }
+
+  .header-icons { display: flex; align-items: center; gap: 18px; justify-self: end; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer; color: var(--ink);
+    display: flex; align-items: center; justify-content: center; position: relative; padding: 2px;
+  }
+  .icon-badge {
+    position: absolute; top: -8px; right: -9px;
+    background: var(--ink); color: var(--bg);
+    font-size: 10px; font-weight: 600;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- WhatsApp branding ---------- */
+
+  :root {
+    --wa-green: #25D366;
+    --wa-green-dark: #128C7E;
+  }
+
+  .icon-btn.wa-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--wa-green); color: #fff;
+  }
+  .icon-btn.wa-icon:hover { background: var(--wa-green-dark); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    .header-row { grid-template-columns: auto 1fr auto; padding: 8px 0; gap: 10px; }
+    .hamburger { display: flex; }
+    .logo-mark { height: 56px; }
+    .header-icons { gap: 10px; }
+
+    nav.primary {
+      display: flex; flex-direction: column; gap: 0;
+      position: fixed; top: 0; left: 0; right: 0;
+      background: var(--bg);
+      padding: 72px 24px 20px;
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.3s ease, opacity 0.25s ease, visibility 0.3s;
+      z-index: 30;
+      box-shadow: 0 20px 40px -20px rgba(26,26,26,0.25);
+    }
+    nav.primary.is-open { transform: translateY(0); opacity: 1; visibility: visible; }
+    nav.primary a {
+      font-size: 15px; padding: 12px 0; border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    nav.primary a:first-child { border-top: 1px solid var(--line); }
+
+    .nav-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(26,26,26,0.35);
+      z-index: 25;
+    }
+    .nav-backdrop.is-open { display: block; }
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero { padding: 40px 0; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: repeat(2, 220px);
+    gap: 22px;
+  }
+  .hero-tile {
+    position: relative;
+    grid-row: span 2;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+    border-radius: 14px;
+  }
+  .hero-grid .hero-tile:not(:first-child) { grid-row: span 1; align-items: flex-start; }
+
+  .ht-1 { background: linear-gradient(165deg, #EFE6D8 0%, #C9A98E 55%, #8E6A52 120%); }
+  .ht-2 { background: linear-gradient(165deg, #F3ECE1 0%, #D8B7A9 100%); }
+  .ht-3 { background: linear-gradient(165deg, #F0E9DD 0%, #B9A98E 100%); }
+  .ht-4 { background: linear-gradient(165deg, #F3ECE1 0%, #C98E90 100%); }
+  .ht-5 { background: linear-gradient(165deg, #F0E9DD 0%, #7D3238 110%); }
+
+  .hero-tile img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 20%;
+  }
+
+  .hero-tile::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 55%, transparent 75%);
+  }
+
+  .hero-text { position: relative; z-index: 1; color: #fff; }
+  .hero-text .eyebrow { font-size: 20px; font-weight: 600; margin: 0; }
+  .hero-text .sub { font-size: 14px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 200px); }
+    .hero-grid .hero-tile:first-child { grid-column: span 2; grid-row: span 1; }
+  }
+  @media (max-width: 620px) {
+    .hero { padding: 24px 0; }
+    .hero-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 150px); gap: 12px; }
+    .hero-grid .hero-tile:first-child { grid-column: span 2; grid-row: span 1; align-items: flex-end; }
+    .hero-grid .hero-tile:not(:first-child) { grid-column: span 1; grid-row: span 1; align-items: flex-start; }
+    .hero-tile { padding: 16px; border-radius: 14px; }
+    .hero-text .eyebrow { font-size: 16px; }
+    .hero-text .sub { font-size: 12px; }
+  }
+
+  /* ---------- Collection / tabs ---------- */
+
+  .collection { padding: 56px 0 10px; text-align: center; }
+  .collection h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tabs { display: flex; justify-content: center; gap: 26px; margin-top: 22px; flex-wrap: wrap; }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 14px; color: var(--ink-muted);
+    padding-bottom: 6px; border-bottom: 2px solid transparent;
+  }
+  .tab-btn.is-active { color: var(--ink); border-color: var(--ink); }
+  .tab-btn:hover:not(.is-active) { color: var(--ink); }
+
+  @media (max-width: 620px) {
+    .tabs {
+      flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+      gap: 20px; margin: 18px -20px 0; padding: 0 20px 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; white-space: nowrap; font-size: 13.5px; }
+  }
+
+  /* ---------- Product grid ---------- */
+
+  .shop-section { padding: 36px 0 20px; }
+  .tab-panel { display: none; }
+  .tab-panel.is-active { display: block; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 24px; }
+
+  .card { display: block; text-decoration: none; color: var(--ink); }
+
+  .card-photo { aspect-ratio: 3/4; background: var(--surface); position: relative; overflow: hidden; border-radius: 10px; }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+  .card-photo.is-out { filter: grayscale(0.6) brightness(0.93); }
+  .out-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--bg); font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 9px;
+  }
+
+  .card-body { padding-top: 14px; }
+  .card-name { font-size: 14.5px; color: var(--ink-muted); }
+  .card-price { font-weight: 600; margin-top: 4px; font-size: 15px; }
+  .card-wa {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; padding: 8px 14px;
+    font-size: 12.5px; font-weight: 600;
+    background: var(--wa-green); color: #fff;
+    border-radius: 999px; text-decoration: none;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .card-wa svg { flex: none; }
+  .card-wa:hover { background: var(--wa-green-dark); transform: translateY(-1px); }
+
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+    .card-name { font-size: 13px; }
+    .card-price { font-size: 14px; }
+    .card-wa { padding: 9px 14px; font-size: 12px; }
+  }
+
+  .shop-more { text-align: center; padding: 36px 0 64px; }
+  .btn-outline {
+    display: inline-block; padding: 14px 32px;
+    border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    background: none; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Trust row (replaces fake press logos) ---------- */
+
+  .trust { padding: 0 0 56px; }
+  .trust-box {
+    border: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .trust-item {
+    padding: 28px 20px; text-align: center; border-right: 1px solid var(--line);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-item .mark { font-size: 22px; margin-bottom: 8px; }
+  .trust-item p { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-muted); }
+
+  @media (max-width: 760px) { .trust-box { grid-template-columns: repeat(2, 1fr); } .trust-item { border-bottom: 1px solid var(--line); } }
+
+  /* ---------- Instagram ---------- */
+
+  .insta { padding: 0 0 60px; text-align: center; }
+  .insta h2 { font-size: clamp(1.6rem,3vw,2.1rem); letter-spacing: 0.04em; text-transform: uppercase; }
+  .insta .handle { color: var(--ink-muted); margin-top: 8px; display: inline-block; text-decoration: none; }
+  .insta .handle:hover { color: var(--accent); }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 30px; }
+  .insta-grid a { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 8px; }
+  .insta-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transition: transform 0.3s ease; }
+  .insta-grid a:hover img { transform: scale(1.05); }
+  @media (max-width: 760px) { .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ---------- Footer ---------- */
+
+  footer.site { border-top: 1px solid var(--line); padding: 54px 0 30px; }
+  .footer-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.6fr; gap: 36px; }
+  .footer-brand .logo { justify-self: start; display: inline-flex; margin-bottom: 14px; }
+  .footer-socials { display: flex; gap: 14px; margin-top: 4px; }
+  .footer-socials a { color: var(--ink); }
+  .footer-col h4 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+    margin: 0 0 16px; font-weight: 600;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .footer-col a { text-decoration: none; font-size: 14px; color: var(--ink-muted); }
+  .footer-col a:hover { color: var(--accent); }
+
+  .news h4 { text-align: left; font-size: 20px; text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
+  .news p { color: var(--ink-muted); font-size: 14px; margin: 0 0 20px; }
+  .news-form { display: flex; gap: 0; }
+  .news-form input {
+    flex: 1; border: 1px solid var(--line); border-right: none; padding: 13px 16px;
+    font-family: var(--font); font-size: 14px; outline: none;
+  }
+  .news-form button {
+    background: var(--ink); color: var(--bg); border: none; padding: 0 22px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+
+  @media (max-width: 920px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+    .footer-brand .logo { justify-self: center; }
+    .footer-socials { justify-content: center; }
+    .footer-col ul { align-items: center; }
+    .news h4 { text-align: center; }
+    .news-form { flex-direction: column; }
+    .news-form input { border-right: 1px solid var(--line); text-align: center; }
+    .news-form button { padding: 13px 22px; }
+  }
+
+  /* ---------- Floating buttons ---------- */
+
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--wa-green); color: #fff; text-decoration: none;
+    padding: 13px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 14px 30px -12px rgba(37,211,102,0.55);
+  }
+  .wa-float:hover { background: var(--wa-green-dark); transform: translateY(-2px); }
+
+  .to-top {
+    position: fixed; right: 22px; bottom: 80px; z-index: 50;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .to-top.is-visible { opacity: 1; pointer-events: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+
+<header class="site">
+  <div class="wrap header-row">
+    <button class="hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary" id="primaryNav">
+      <a href="#top" class="is-active">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="https://wa.me/918132059524" target="_blank" rel="noopener">Contact Us</a>
+    </nav>
+    <a class="logo" href="#top">
+      <img class="logo-mark" src="assets/logo.jpg" alt="Ningolfi">
+    </a>
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2.3 4.5 6 4c2-.3 3.8.6 6 3 2.2-2.4 4-3.3 6-3 3.7.5 5.5 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="icon-badge" id="wishBadge">0</span>
+      </button>
+      <a class="icon-btn wa-icon" href="https://wa.me/918132059524" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <a class="hero-tile ht-1" href="#shop">
+        <img src="assets/suit-purple.png" alt="Two ply Mapan Hakpi suit in purple">
+        <div class="hero-text">
+          <p class="eyebrow">Two Ply Mapan Hakpi</p>
+          <p class="sub">Handloom Suits — message for price</p>
+        </div>
+      </a>
+      <a class="hero-tile ht-2" href="#shop">
+        <img src="assets/rani-manao-suit.png" alt="Rani Manao suit with matching clutch">
+        <div class="hero-text">
+          <p class="eyebrow">Rani Manao</p>
+          <p class="sub">With matching clutch</p>
+        </div>
+      </a>
+      <a class="hero-tile ht-3" href="#shop">
+        <img src="assets/zero-phanek.png" alt="Zero phanek fabric in multiple colourways">
+        <div class="hero-text">
+          <p class="eyebrow">Zero Phanek</p>
+          <p class="sub">9 colourways in stock</p>
+        </div>
+      </a>
+      <a class="hero-tile ht-4" href="#shop">
+        <img src="assets/hair-clip.png" alt="Handmade satin hair clip">
+        <div class="hero-text">
+          <p class="eyebrow">Accessories</p>
+          <p class="sub">Handmade Hair Clips</p>
+        </div>
+      </a>
+      <a class="hero-tile ht-5" href="#shop">
+        <img src="assets/jacket.png" alt="Women's jacket">
+        <div class="hero-text">
+          <p class="eyebrow">Just In</p>
+          <p class="sub">Jackets — ₹1,500</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="collection" id="shop">
+    <div class="wrap">
+      <h2>New Collection</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn is-active" data-tab="all" role="tab" aria-selected="true">All</button>
+        <button class="tab-btn" data-tab="fashion" role="tab" aria-selected="false">Fashion</button>
+        <button class="tab-btn" data-tab="kids" role="tab" aria-selected="false">Kids</button>
+        <button class="tab-btn" data-tab="shoes" role="tab" aria-selected="false">Shoes</button>
+        <button class="tab-btn" data-tab="accessories" role="tab" aria-selected="false">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-section">
+    <div class="wrap">
+
+      <div class="tab-panel is-active" data-panel="all">
+        <div class="grid">
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Purple)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-purple.png" alt="Two ply Mapan Hakpi suit in purple"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Purple</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Orange)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-orange.png" alt="Two ply Mapan Hakpi suit in orange"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Orange</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Green)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-green.png" alt="Two ply Mapan Hakpi suit in green"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Green</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Rani%20Manao%20Suit" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/rani-manao-suit.png" alt="Rani Manao suit with matching clutch"></div>
+            <div class="card-body"><p class="card-name">Rani Manao Suit (with Clutch)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Twoply%20Suit%20(Red%20Check)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-red-check.png" alt="Two ply suit in red check"></div>
+            <div class="card-body"><p class="card-name">Two Ply Suit — Red Check</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20Zero%20Phanek" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/zero-phanek.png" alt="Zero phanek fabric in nine colourways"></div>
+            <div class="card-body"><p class="card-name">Zero Phanek (9 Colourways)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Only%20Kurta" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/only-kurta.png" alt="Packaged kurta sets"></div>
+            <div class="card-body"><p class="card-name">Only Kurta</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Jacket%20(%E2%82%B91%2C500)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/jacket.png" alt="Women's jacket"></div>
+            <div class="card-body"><p class="card-name">Jacket</p><p class="card-price">₹1,500</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Girls%20Winter%20Knitted%20Dress" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/kids-dress.png" alt="Girls white charm ruffle collar winter knitted dress"></div>
+            <div class="card-body"><p class="card-name">Girls Charm Ruffle Winter Dress (1–6 yrs)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Heels%20Collection" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/heels.png" alt="Collection of heels and sandals"></div>
+            <div class="card-body"><p class="card-name">Heels &amp; Sandals Collection</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Hair%20Clip" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/hair-clip.png" alt="Handmade satin hair clip"></div>
+            <div class="card-body"><p class="card-name">Handmade Satin Hair Clip</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="fashion">
+        <div class="grid">
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Purple)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-purple.png" alt="Two ply Mapan Hakpi suit in purple"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Purple</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Orange)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-orange.png" alt="Two ply Mapan Hakpi suit in orange"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Orange</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Two%20Ply%20Mapan%20Hakpi%20Suit%20(Green)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-green.png" alt="Two ply Mapan Hakpi suit in green"></div>
+            <div class="card-body"><p class="card-name">Two Ply Mapan Hakpi Suit — Green</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Rani%20Manao%20Suit" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/rani-manao-suit.png" alt="Rani Manao suit with matching clutch"></div>
+            <div class="card-body"><p class="card-name">Rani Manao Suit (with Clutch)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Twoply%20Suit%20(Red%20Check)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/suit-red-check.png" alt="Two ply suit in red check"></div>
+            <div class="card-body"><p class="card-name">Two Ply Suit — Red Check</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20Zero%20Phanek" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/zero-phanek.png" alt="Zero phanek fabric in nine colourways"></div>
+            <div class="card-body"><p class="card-name">Zero Phanek (9 Colourways)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Only%20Kurta" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/only-kurta.png" alt="Packaged kurta sets"></div>
+            <div class="card-body"><p class="card-name">Only Kurta</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Jacket%20(%E2%82%B91%2C500)" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/jacket.png" alt="Women's jacket"></div>
+            <div class="card-body"><p class="card-name">Jacket</p><p class="card-price">₹1,500</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="kids">
+        <div class="grid">
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Girls%20Winter%20Knitted%20Dress" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/kids-dress.png" alt="Girls white charm ruffle collar winter knitted dress"></div>
+            <div class="card-body"><p class="card-name">Girls Charm Ruffle Winter Dress (1–6 yrs)</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="shoes">
+        <div class="grid">
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Heels%20Collection" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/heels.png" alt="Collection of heels and sandals"></div>
+            <div class="card-body"><p class="card-name">Heels &amp; Sandals Collection</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="accessories">
+        <div class="grid">
+          <a class="card" href="https://wa.me/918132059524?text=Hi!%20I%27m%20interested%20in%20the%20Hair%20Clip" target="_blank" rel="noopener">
+            <div class="card-photo"><img src="assets/hair-clip.png" alt="Handmade satin hair clip"></div>
+            <div class="card-body"><p class="card-name">Handmade Satin Hair Clip</p><p class="card-price">Message for price</p><span class="card-wa"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>Enquire on WhatsApp</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="shop-more"><a class="btn-outline" href="https://wa.me/918132059524" target="_blank" rel="noopener">Shop More</a></div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <div class="trust-box">
+        <div class="trust-item"><div class="mark">✦</div><p>Handpicked Fabrics</p></div>
+        <div class="trust-item"><div class="mark">✦</div><p>Small-Batch Made</p></div>
+        <div class="trust-item"><div class="mark">✦</div><p>Pan-India Shipping</p></div>
+        <div class="trust-item"><div class="mark">✦</div><p>Order via WhatsApp</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <h2>Follow Us on Instagram</h2>
+      <a class="handle" href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener">@ningolfi_</a>
+      <div class="insta-grid">
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/suit-purple.png" alt=""></a>
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/suit-orange.png" alt=""></a>
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/rani-manao-suit.png" alt=""></a>
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/hair-clip.png" alt=""></a>
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/jacket.png" alt=""></a>
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/heels.png" alt=""></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#top">
+        <img class="logo-mark logo-mark-lg" src="assets/logo.jpg" alt="Ningolfi">
+      </a>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/ningolfi_/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></a>
+        <a href="https://wa.me/918132059524" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">Dresses</a></li>
+        <li><a href="#shop">Scarves</a></li>
+        <li><a href="#shop">Bags</a></li>
+        <li><a href="#shop">Hair Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="https://wa.me/918132059524" target="_blank" rel="noopener">Ordering &amp; Sizing</a></li>
+        <li><a href="https://wa.me/918132059524" target="_blank" rel="noopener">Shipping</a></li>
+        <li><a href="https://wa.me/918132059524" target="_blank" rel="noopener">Returns</a></li>
+      </ul>
+    </div>
+    <div class="footer-col news">
+      <h4>Newsletter</h4>
+      <p>Message us on WhatsApp and we'll keep you posted on new drops.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918132059524" target="_blank" rel="noopener" aria-label="Chat with Ningolfi on WhatsApp">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.53 2 12.04 2z"/></svg>
+  Chat with us
+</a>
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function () {
+  // Mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  var navBackdrop = document.getElementById('navBackdrop');
+  function closeNav() {
+    navToggle.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    primaryNav.classList.remove('is-open');
+    navBackdrop.classList.remove('is-open');
+  }
+  navToggle.addEventListener('click', function () {
+    var open = primaryNav.classList.toggle('is-open');
+    navToggle.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navBackdrop.classList.toggle('is-open', open);
+  });
+  navBackdrop.addEventListener('click', closeNav);
+  primaryNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeNav);
+  });
+
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabBtns.forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('is-active'); });
+      document.querySelector('[data-panel="' + btn.dataset.tab + '"]').classList.add('is-active');
+    });
+  });
+
+  // Wishlist
+  var wishCount = 0;
+  var badge = document.getElementById('wishBadge');
+  document.getElementById('wishBtn').addEventListener('click', function () {
+    wishCount++;
+    badge.textContent = wishCount;
+  });
+
+  // Newsletter -> WhatsApp
+  document.getElementById('newsForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = this.querySelector('input').value;
+    window.open('https://wa.me/918132059524?text=Hi!%20Please%20add%20' + encodeURIComponent(email) + '%20to%20your%20updates%20list', '_blank');
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('is-visible', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();
+</script>
